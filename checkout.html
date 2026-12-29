@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout: HobbyBox</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fafcfd">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/checkout.js"></script>
+</head>
+<body class="page-checkout">
+  <header class="co-bar">
+    <a class="wordmark" href="/">HobbyBox</a>
+    <a class="link" href="/#kits">Back to the kits</a>
+  </header>
+
+  <main class="co" id="co">
+    <form class="co-form" id="form" novalidate>
+      <h1>Checkout</h1>
+      <div class="demo">
+        <p>This is a demo shop. Please don’t enter a real card. Nothing you type is sent, saved or charged.</p>
+        <button class="link" type="button" id="fill">Fill in sample details</button>
+      </div>
+
+      <fieldset>
+        <legend>Where should we send it?</legend>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="off" required></div>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="off" required></div>
+        <div class="field"><label for="address">Street and number</label><input id="address" name="address" autocomplete="off" required></div>
+        <div class="field third"><label for="zip">Postcode</label><input id="zip" name="zip" autocomplete="off" required></div>
+        <div class="field two-thirds"><label for="city">City</label><input id="city" name="city" autocomplete="off" required></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment</legend>
+        <div class="field"><label for="card">Card number</label><input id="card" name="card" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19" required></div>
+        <div class="field half"><label for="exp">Expiry date</label><input id="exp" name="exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5" required></div>
+        <div class="field half"><label for="cvc">Security code</label><input id="cvc" name="cvc" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" required></div>
+      </fieldset>
+
+      <button class="btn pay" id="pay"><span id="pay-label">Pay $24.99</span></button>
+    </form>
+
+    <aside class="co-sum" aria-label="Your order">
+      <div class="sum-inner">
+        <div class="sum-art"><div class="lid lid-butter"><span>HobbyBox</span><small>Crochet starter kit</small></div></div>
+        <div class="sum-line">
+          <div><h2>Crochet starter kit</h2><p>Seven items, one finished granny square</p></div>
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" id="less" aria-label="One fewer">−</button>
+            <output id="qty">1</output>
+            <button type="button" id="more" aria-label="One more">+</button>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="subtotal">$24.99</dd></div>
+          <div><dt>Shipping</dt><dd>Included</dd></div>
+          <div class="total"><dt>Total</dt><dd id="total">$24.99</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </main>
+
+  <main class="done" id="done" hidden>
+    <div class="done-box" aria-hidden="true">
+      <div class="tray"></div>
+      <div class="lid lid-butter"><span>HobbyBox</span><small>Crochet starter kit</small></div>
+      <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30"/><path d="M18 31l8.5 8.5L43 22"/></svg>
+    </div>
+    <h1 tabindex="-1" id="done-title">Payment accepted</h1>
+    <p id="done-text"></p>
+    <dl>
+      <div><dt>Order reference</dt><dd id="ref"></dd></div>
+      <div><dt>Total</dt><dd id="paid"></dd></div>
+    </dl>
+    <p class="fine">Demo order: no money moved, no box is on its way, and this reference disappears when you leave the page.</p>
+    <a class="btn" href="/">Back to HobbyBox</a>
+  </main>
+</body>
+</html>

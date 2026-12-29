@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HobbyBox: start a hobby, not a spending spree</title>
+  <meta name="description" content="One box, one hobby, one finished project. The crochet starter kit has the seven things a beginner needs to make a first granny square.">
+  <meta name="theme-color" content="#eaf0f5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#kits">Skip to the kits</a>
+  <header class="bar">
+    <a class="wordmark" href="#top">HobbyBox</a>
+    <nav aria-label="Main">
+      <a href="#inside">What’s inside</a>
+      <a href="#kits">Kits</a>
+      <a href="#first-project">First project</a>
+    </nav>
+    <a class="btn btn-small" href="/checkout.html">Order the kit</a>
+  </header>
+
+  <main id="top">
+    <section class="unbox" id="unbox" aria-label="Crochet starter kit">
+      <span class="anchor-inside" id="inside"></span>
+      <div class="unbox-stage">
+        <canvas id="kit" role="img" aria-label="3D model of the crochet starter kit. Scrolling opens the box and shows seven items."></canvas>
+
+        <div class="scene scene-intro" data-scene="0">
+          <h1><span>Start a hobby.</span> <span>Not a spending spree.</span></h1>
+          <p>One box with everything you need to finish your first crochet project, and nothing you don’t.</p>
+          <div class="actions">
+            <a class="btn" href="/checkout.html">Order the kit, $24.99</a>
+            <a class="link" href="#inside">Open the box</a>
+          </div>
+        </div>
+
+        <div class="scene scene-why" data-scene="1">
+          <h2>Beginners buy too much, or not enough.</h2>
+          <p>So we built each box around a single project. You open it, you make the thing, and then you decide if the hobby is for you.</p>
+        </div>
+
+        <div class="scene scene-items" data-scene="2">
+          <h2>Seven things in the box</h2>
+          <p class="hint">Pick one to take a closer look, or drag the box to turn it.</p>
+          <ul class="items" id="items"></ul>
+          <p class="item-note" id="item-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kits wrap" id="kits">
+      <h2>One hobby per box</h2>
+      <div class="kit-row">
+        <article class="kit kit-open">
+          <a class="kit-art" href="/checkout.html" aria-label="Order the crochet kit">
+            <div class="tray">
+              <svg viewBox="0 0 520 400" aria-hidden="true">
+                <g fill="none" stroke-linecap="round">
+                  <circle cx="165" cy="165" r="98" fill="#86a9cc" stroke="none"/>
+                  <g stroke="#6f93b8" stroke-width="4">
+                    <path d="M75 135c55-62 125-78 172-22M69 163c60-72 142-86 193-20M71 194c64-76 145-88 192-20M84 222c60-70 128-82 172-22"/>
+                    <path d="M118 79c-38 64-28 134 24 180M150 69c-40 70-28 148 28 193M184 70c-32 70-20 142 30 180" stroke="#a9c3dd"/>
+                  </g>
+                  <path d="M232 236c40 40 82-8 122 24s70 16 100-6" stroke="#86a9cc" stroke-width="7"/>
+                  <path d="M60 336h300" stroke="#e58f7b" stroke-width="9"/>
+                  <path d="M288 336h120" stroke="#dfe5ea" stroke-width="22"/>
+                  <path d="M60 336c-10-2-12 10-2 11" stroke="#e58f7b" stroke-width="7"/>
+                  <circle cx="400" cy="130" r="58" fill="#e9bfc4" stroke="none"/><circle cx="400" cy="130" r="20" fill="#fbfaf6" stroke="none"/>
+                </g>
+              </svg>
+            </div>
+            <div class="lid lid-butter"><span>HobbyBox</span><small>Crochet starter kit</small></div>
+          </a>
+          <div class="kit-text">
+            <h3>Crochet</h3>
+            <p>Make a 10 cm granny square in your first sitting.</p>
+            <p class="price">$24.99, shipping included</p>
+            <a class="btn" href="/checkout.html">Order the kit</a>
+          </div>
+        </article>
+        <article class="kit kit-shut" tabindex="0">
+          <div class="kit-art">
+            <div class="lid lid-sky"><span>HobbyBox</span><small>Painting starter kit</small></div>
+            <span class="stamp">Coming soon</span>
+          </div>
+          <div class="kit-text">
+            <h3>Painting</h3>
+            <p>Still on the drawing board.</p>
+          </div>
+        </article>
+        <article class="kit kit-shut" tabindex="0">
+          <div class="kit-art">
+            <div class="lid lid-rose"><span>HobbyBox</span><small>Journaling starter kit</small></div>
+            <span class="stamp">Coming soon</span>
+          </div>
+          <div class="kit-text">
+            <h3>Journaling</h3>
+            <p>Still a blank page.</p>
+          </div>
+        </article>
+      </div>
+      <svg class="defs" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.4"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+    </section>
+
+    <section class="project" id="first-project">
+      <div class="wrap project-grid">
+        <div class="project-pin">
+          <div id="square"></div>
+        </div>
+        <div class="project-text">
+          <h2>Your first granny square</h2>
+          <p class="lead">Six steps, all printed on the card in the box. We estimate about 45 minutes for a complete beginner.</p>
+          <ol class="steps" id="steps"></ol>
+          <p class="fine">Stitches use US terms. Aim for a square about 10 cm across. If yours comes out bigger, hold the yarn a little tighter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="need wrap">
+      <h2>What can wait</h2>
+      <div class="need-text">
+        <p>The box covers the essentials. These are nice to have, and only worth buying once you know you like crochet.</p>
+        <ul>
+          <li>A second yarn colour</li>
+          <li>Hooks in other sizes</li>
+          <li>A blocking mat for flattening finished squares</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="close">
+      <h2>Ready to open yours?</h2>
+      <a class="btn" href="/checkout.html">Order the kit, $24.99</a>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span class="wordmark">HobbyBox</span>
+    <p>A student project. The shop is a demo: nothing is charged or shipped.</p>
+    <button class="link" type="button" id="privacy-open">Privacy</button>
+  </footer>
+
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy</h2>
+    <p>No accounts, no cookies, no tracking. What you type at checkout stays in your browser tab and is gone when you close it. Nothing is sent or saved.</p>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+</body>
+</html>
