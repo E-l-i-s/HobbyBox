@@ -100,8 +100,9 @@ function finish() {
   const ref = [...crypto.getRandomValues(new Uint8Array(6))].map((n) => abc[n % abc.length]).join('');
   const first = form.elements.name.value.trim().split(/\s+/)[0];
   $('#ref').textContent = `HB-${ref}`;
+  $('#sent-to').textContent = form.elements.email.value.trim();
   $('#paid').textContent = money(PRICE * qty);
-  $('#done-text').textContent = `Thank you, ${first}. Your ${qty > 1 ? `${qty} crochet kits are` : 'crochet kit is'} packed and ready.`;
+  $('#done-text').textContent = `Thank you, ${first}. Your order for ${qty > 1 ? `${qty} crochet kits` : 'one crochet kit'} is confirmed.`;
   form.reset();
   document.startViewTransition ? document.startViewTransition(swap) : swap();
 }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Look inside the crochet kit: HobbyBox</title>
+  <meta name="description" content="Turn the box, pick up each of the seven items and see what it is for.">
+  <meta name="theme-color" content="#eaf0f5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/demo.js"></script>
+</head>
+<body class="page-demo">
+  <header class="bar">
+    <a class="wordmark" href="/">HobbyBox</a>
+    <nav aria-label="Main">
+      <a href="/demo.html" aria-current="page">Demo</a>
+      <a href="/#kits">Kits</a>
+      <a href="/#first-project">First project</a>
+    </nav>
+    <a class="btn btn-small" href="/checkout.html">Order the kit</a>
+  </header>
+
+  <main class="demo-stage" id="stage">
+    <canvas id="kit" role="img" aria-label="3D model of the open crochet starter kit with its seven items."></canvas>
+    <div class="demo-panel">
+      <h1>Seven things in the box</h1>
+      <p class="hint">Pick one to take a closer look, or drag the box to turn it.</p>
+      <p class="item-note" id="item-note" aria-live="polite"></p>
+      <ul class="items" id="items"></ul>
+      <div class="actions"><a class="btn" href="/checkout.html">Order the kit, $24.99</a></div>
+    </div>
+  </main>
+</body>
+</html>

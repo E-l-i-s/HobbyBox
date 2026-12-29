@@ -14,7 +14,7 @@
   <header class="bar">
     <a class="wordmark" href="#top">HobbyBox</a>
     <nav aria-label="Main">
-      <a href="#inside">What’s inside</a>
+      <a href="/demo.html">Demo</a>
       <a href="#kits">Kits</a>
       <a href="#first-project">First project</a>
     </nav>
@@ -25,7 +25,7 @@
     <section class="unbox" id="unbox" aria-label="Crochet starter kit">
       <span class="anchor-inside" id="inside"></span>
       <div class="unbox-stage">
-        <canvas id="kit" role="img" aria-label="3D model of the crochet starter kit. Scrolling opens the box and shows seven items."></canvas>
+        <canvas id="kit" role="img" aria-label="3D model of the crochet starter kit. Scrolling opens the box, dragging turns it."></canvas>
 
         <div class="scene scene-intro" data-scene="0">
           <h1><span>Start a hobby.</span> <span>Not a spending spree.</span></h1>
@@ -39,14 +39,12 @@
         <div class="scene scene-why" data-scene="1">
           <h2>Beginners buy too much, or not enough.</h2>
           <p>So we built each box around a single project. You open it, you make the thing, and then you decide if the hobby is for you.</p>
+          <div class="actions" id="open-actions">
+            <a class="btn" href="/demo.html">View the demo</a>
+            <a class="link" href="/checkout.html">Order the kit</a>
+          </div>
         </div>
 
-        <div class="scene scene-items" data-scene="2">
-          <h2>Seven things in the box</h2>
-          <p class="hint">Pick one to take a closer look, or drag the box to turn it.</p>
-          <ul class="items" id="items"></ul>
-          <p class="item-note" id="item-note" aria-live="polite"></p>
-        </div>
       </div>
     </section>
 
@@ -77,7 +75,10 @@
             <h3>Crochet</h3>
             <p>Make a 10 cm granny square in your first sitting.</p>
             <p class="price">$24.99, shipping included</p>
-            <a class="btn" href="/checkout.html">Order the kit</a>
+            <div class="actions">
+              <a class="btn" href="/checkout.html">Order the kit</a>
+              <a class="link" href="/demo.html">View the demo</a>
+            </div>
           </div>
         </article>
         <article class="kit kit-shut" tabindex="0">
@@ -144,7 +145,8 @@
 
   <dialog id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Privacy</h2>
-    <p>No accounts, no cookies, no tracking. What you type at checkout stays in your browser tab and is gone when you close it. Nothing is sent or saved.</p>
+    <p>No accounts, no cookies, no tracking. An order needs your email and address, used only to deliver it and deleted once the order is complete. Card details are never stored.</p>
+    <p>This shop is a demo, so what you type at checkout stays in your browser tab and is gone when you close it.</p>
     <form method="dialog"><button class="btn">Close</button></form>
   </dialog>
 </body>

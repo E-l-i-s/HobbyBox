@@ -22,6 +22,7 @@ Import this repository in Vercel and press Deploy. Vercel detects Vite, runs `np
 ## Where things are
 
 - `index.html` and `src/main.js`: landing page
+- `demo.html` and `src/demo.js`: the open box, where you can pick up each item
 - `src/kit.js`: 3D box, built with three.js
 - `src/square.js`: granny square drawing
 - `checkout.html` and `src/checkout.js`: demo checkout

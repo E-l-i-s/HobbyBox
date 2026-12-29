@@ -25,7 +25,7 @@
 
       <fieldset>
         <legend>Where should we send it?</legend>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="off" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="off" required><p class="help">For your order reference and tracking link.</p></div>
         <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="off" required></div>
         <div class="field"><label for="address">Street and number</label><input id="address" name="address" autocomplete="off" required></div>
         <div class="field third"><label for="zip">Postcode</label><input id="zip" name="zip" autocomplete="off" required></div>
@@ -40,6 +40,7 @@
       </fieldset>
 
       <button class="btn pay" id="pay"><span id="pay-label">Pay $24.99</span></button>
+      <p class="help">We use your details only to deliver this order. Card details are never stored.</p>
     </form>
 
     <aside class="co-sum" aria-label="Your order">
@@ -70,11 +71,13 @@
     </div>
     <h1 tabindex="-1" id="done-title">Payment accepted</h1>
     <p id="done-text"></p>
+    <p>We’ll send your order reference to <strong id="sent-to"></strong>, followed by a tracking link when the parcel ships.</p>
     <dl>
       <div><dt>Order reference</dt><dd id="ref"></dd></div>
       <div><dt>Total</dt><dd id="paid"></dd></div>
     </dl>
-    <p class="fine">Demo order: no money moved, no box is on its way, and this reference disappears when you leave the page.</p>
+    <p class="fine">You don’t need an account to follow your order. We use your email and address only to deliver it, and delete them once the order is complete. Card details are not stored.</p>
+    <p class="fine demo-note">This shop is a demo: no payment was taken and no email or parcel will be sent.</p>
     <a class="btn" href="/">Back to HobbyBox</a>
   </main>
 </body>

@@ -238,7 +238,7 @@ const LAYOUT = [
   [createCard, [0, 0.93, -0.95], 0, 6],
 ];
 
-export function createKit(canvas, { onPick, reduced }) {
+export function createKit(canvas, { onPick, reduced, pace = 0.14, drop = 0.17 }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -319,7 +319,7 @@ export function createKit(canvas, { onPick, reduced }) {
     cam.aspect = w / h;
     // keep the box beside the text on wide screens, below it on narrow ones
     const wide = w > 860;
-    cam.setViewOffset(w, h, wide ? -w * 0.2 : 0, wide ? -h * 0.02 : -h * 0.17, w, h);
+    cam.setViewOffset(w, h, wide ? -w * 0.2 : 0, wide ? -h * 0.02 : -h * drop, w, h);
     cam.updateProjectionMatrix();
     wake();
   }
@@ -327,7 +327,7 @@ export function createKit(canvas, { onPick, reduced }) {
   function frame() {
     raf = 0;
     const k = first || reduced ? 1 : 0.09;
-    shown += (progress - shown) * (first || reduced ? 1 : 0.14);
+    shown += (progress - shown) * (first || reduced ? 1 : pace);
     const open = ease(span(shown, 0.12, 0.7));
     const narrow = cam.aspect < 1 ? Math.min(1.75, 1.05 / cam.aspect) : Math.max(1, 1.55 / cam.aspect);
 
@@ -379,7 +379,7 @@ export function createKit(canvas, { onPick, reduced }) {
   // ---- pointer ----
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(e) {
-    if (shown < 0.72) return -1;
+    if (!onPick || shown < 0.72) return -1;
     const b = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
     ray.setFromCamera(ndc, cam);
@@ -408,7 +408,7 @@ export function createKit(canvas, { onPick, reduced }) {
     }
   });
   canvas.addEventListener('pointerup', (e) => {
-    if (down && down.moved < 5 && shown > 0.72) {
+    if (onPick && down && down.moved < 5 && shown > 0.72) {
       const i = pick(e);
       onPick(i === selected ? -1 : i);
     }
